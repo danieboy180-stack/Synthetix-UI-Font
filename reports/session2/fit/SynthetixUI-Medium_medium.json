@@ -1,0 +1,66 @@
+{
+ "font": "SynthetixUI-Medium.ttf",
+ "target": "medium",
+ "wght": null,
+ "cap_height_em": 0.7,
+ "letter_spacing_em": -0.014707936941972736,
+ "score": 5.545967390136237,
+ "metrics": {
+  "x_height": {
+   "font": 0.7142857142857143,
+   "pinterest": 0.7117,
+   "error": 0.0036331520102772267
+  },
+  "ascender": {
+   "font": 1.0414285714285714,
+   "pinterest": 1.0398,
+   "error": 0.001566235265023382
+  },
+  "descender_p_q": {
+   "font": 0.24428571428571427,
+   "pinterest": 0.2409,
+   "error": 0.014054438711972891
+  },
+  "digit_height": {
+   "font": 1.0,
+   "pinterest": 1.0,
+   "error": 0.0
+  },
+  "round_overshoot": {
+   "font": 0.012857142857142857,
+   "pinterest": 0.0191,
+   "error": -0.3268511593118923
+  },
+  "cap_stem": {
+   "font": 0.15571428571428572,
+   "pinterest": 0.1507,
+   "error": 0.03327329604701872
+  },
+  "lower_stem": {
+   "font": 0.15285714285714286,
+   "pinterest": 0.14182098466505247,
+   "error": 0.077817526215568
+  },
+  "h_bar": {
+   "font": 0.1457142857142857,
+   "pinterest": 0.14534826472962065,
+   "error": 0.0025182342929648657
+  },
+  "O_side": {
+   "font": 0.16998319327731093,
+   "pinterest": 0.1598222760290557,
+   "error": 0.06357635181223414
+  },
+  "O_top": {
+   "font": 0.1514173669467787,
+   "pinterest": 0.14437522195318805,
+   "error": 0.04877668687410909
+  },
+  "O_width_over_height": {
+   "font": 1.0305980528511822,
+   "pinterest": 0.9746,
+   "error": 0.0574574726566614
+  }
+ },
+ "glyph_width_rms_error": 0.06172749183185248
+}

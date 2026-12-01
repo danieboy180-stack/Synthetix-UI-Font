@@ -1,0 +1,80 @@
+[
+ {
+  "font": "SynthetixUI-Regular",
+  "target": "regular",
+  "wght": null,
+  "cap_height_em": 0.7,
+  "letter_spacing_em_no_kerning": -0.008577555986825448,
+  "match_score_author": 5.862744596155455,
+  "cap_stem_err_pct": 2.617318113686154,
+  "lower_stem_err_pct": 6.591521685861318,
+  "h_bar_err_pct": 2.8093245666467483,
+  "O_side_err_pct": 6.532110561119437,
+  "glyph_width_rms_pct": 2.8988576972497277
+ },
+ {
+  "font": "SynthetixUI-Medium",
+  "target": "medium",
+  "wght": null,
+  "cap_height_em": 0.7,
+  "letter_spacing_em_no_kerning": -0.014707936941972736,
+  "match_score_author": 5.545967390136237,
+  "cap_stem_err_pct": 3.3273296047018723,
+  "lower_stem_err_pct": 7.781752621556801,
+  "h_bar_err_pct": 0.2518234292964866,
+  "O_side_err_pct": 6.357635181223414,
+  "glyph_width_rms_pct": 6.172749183185248
+ },
+ {
+  "font": "SynthetixUI-SemiBold",
+  "target": "bold",
+  "wght": null,
+  "cap_height_em": 0.7,
+  "letter_spacing_em_no_kerning": -0.023584654005945067,
+  "match_score_author": 5.59302257926189,
+  "cap_stem_err_pct": 2.4201502162203243,
+  "lower_stem_err_pct": 5.607726074865021,
+  "h_bar_err_pct": 1.4716567748873859,
+  "O_side_err_pct": 5.8964367604419925,
+  "glyph_width_rms_pct": 13.015090605563312
+ },
+ {
+  "font": "SynthetixUI-VF",
+  "target": "regular",
+  "wght": 400.0,
+  "cap_height_em": 0.7,
+  "letter_spacing_em_no_kerning": -0.008577555986825448,
+  "match_score_author": 5.862744596155455,
+  "cap_stem_err_pct": 2.617318113686154,
+  "lower_stem_err_pct": 6.591521685861318,
+  "h_bar_err_pct": 2.8093245666467483,
+  "O_side_err_pct": 6.532110561119437,
+  "glyph_width_rms_pct": 2.8988576972497277
+ },
+ {
+  "font": "SynthetixUI-VF",
+  "target": "medium",
+  "wght": 483.33333333333337,
+  "cap_height_em": 0.7,
+  "letter_spacing_em_no_kerning": -0.013599968302443616,
+  "match_score_author": 6.5267983201542945,
+  "cap_stem_err_pct": -0.4644990046449941,
+  "lower_stem_err_pct": 4.759834323756147,
+  "h_bar_err_pct": -1.7138985987289392,
+  "O_side_err_pct": 2.7822351454694068,
+  "glyph_width_rms_pct": 5.31789708059005
+ },
+ {
+  "font": "SynthetixUI-VF",
+  "target": "bold",
+  "wght": 583.3333333333334,
+  "cap_height_em": 0.7,
+  "letter_spacing_em_no_kerning": -0.022231192887272842,
+  "match_score_author": 6.51834984806463,
+  "cap_stem_err_pct": -0.6145209012973216,
+  "lower_stem_err_pct": 2.3830626832660977,
+  "h_bar_err_pct": -1.6747511871246183,
+  "O_side_err_pct": 2.3196126407650937,
+  "glyph_width_rms_pct": 11.859854309594704
+ }
+]

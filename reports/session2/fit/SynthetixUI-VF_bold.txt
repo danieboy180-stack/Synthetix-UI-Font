@@ -1,0 +1,26 @@
+
+font: SynthetixUI[wght].ttf   target weight: bold   wght = 583
+cap height = 0.7000 em   (x-height 0.5000 em)
+
+metric                  this font  Pinterest    error verdict
+x_height                   0.7143     0.7117     0.4%   ok
+ascender                   1.0414     1.0398     0.2%   ok
+descender_p_q              0.2443     0.2409     1.4%   ok
+digit_height               1.0000     1.0000     0.0%   ok
+round_overshoot            0.0129     0.0191   -32.7%   ok
+cap_stem                   0.1871     0.1883    -0.6%   ok
+lower_stem                 0.1814     0.1772     2.4%   ok
+h_bar                      0.1786     0.1816    -1.7%   ok
+O_side                     0.2043     0.1997     2.3%   ok
+O_top                      0.1828     0.1804     1.4%   ok
+O_width_over_height        1.0542     0.9746     8.2%   visible difference
+glyph ink widths                                11.9%   rms over 62 glyphs; worst: I +48%, l +47%, i +19%, 1 +18%, r +18%, x +13%
+letter-spacing            -0.0222 em   fitted from 27 measured words/alphabets, residual 3.4% of cap
+
+MATCH SCORE  6.5 / 10   (each metric loses points linearly up to twice its 'looks identical' tolerance)
+
+SETTINGS
+  screenshot scale L_small  cap  44.00px  -> font-size  62.86px   letter-spacing -0.0222em (-1.40px)
+  screenshot scale L_mid    cap  48.99px  -> font-size  69.98px   letter-spacing -0.0222em (-1.56px)
+  screenshot scale L_big    cap  56.01px  -> font-size  80.02px   letter-spacing -0.0222em (-1.78px)
+  CSS:  font-size: calc(var(--pinterest-cap-px) / 0.7000);  letter-spacing: -0.0222em;  font-variation-settings: 'wght' 583;

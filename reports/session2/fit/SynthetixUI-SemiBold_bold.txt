@@ -1,0 +1,27 @@
+
+font: SynthetixUI-SemiBold.ttf   target weight: bold
+cap height = 0.7000 em   (x-height 0.5000 em)
+
+metric                  this font  Pinterest    error verdict
+x_height                   0.7143     0.7117     0.4%   ok
+ascender                   1.0414     1.0398     0.2%   ok
+descender_p_q              0.2443     0.2409     1.4%   ok
+digit_height               1.0000     1.0000     0.0%   ok
+round_overshoot            0.0129     0.0191   -32.7%   ok
+cap_stem                   0.1929     0.1883     2.4%   ok
+lower_stem                 0.1871     0.1772     5.6%   visible difference
+h_bar                      0.1843     0.1816     1.5%   ok
+O_side                     0.2115     0.1997     5.9%   visible difference
+O_top                      0.1886     0.1804     4.5%   ok
+O_width_over_height        1.0584     0.9746     8.6%   visible difference
+glyph ink widths                                13.0%   rms over 62 glyphs; worst: I +52%, l +52%, i +22%, 1 +20%, r +19%, x +15%
+letter-spacing            -0.0236 em   fitted from 27 measured words/alphabets, residual 3.6% of cap
+
+MATCH SCORE  5.6 / 10   (each metric loses points linearly up to twice its 'looks identical' tolerance)
+
+SETTINGS
+  screenshot scale L_small  cap  44.00px  -> font-size  62.86px   letter-spacing -0.0236em (-1.48px)
+  screenshot scale L_mid    cap  48.99px  -> font-size  69.98px   letter-spacing -0.0236em (-1.65px)
+  screenshot scale L_big    cap  56.01px  -> font-size  80.02px   letter-spacing -0.0236em (-1.89px)
+  CSS:  font-size: calc(var(--pinterest-cap-px) / 0.7000);  letter-spacing: -0.0236em;
+  static font: stem differs by -0.32% of the em -> to match, thicken/thin every stroke by -0.16% em per side (e.g. -webkit-text-stroke / path offset), or pick the weight whose cap_stem is closest to 0.1883

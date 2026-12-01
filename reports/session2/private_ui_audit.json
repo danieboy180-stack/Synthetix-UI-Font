@@ -1,0 +1,102 @@
+{
+ "medium": {
+  "rows": [
+   {
+    "label": "Profile visibility",
+    "initial": "P",
+    "cap_px": 44.0,
+    "stem_px": 6.635,
+    "stem_over_cap": 0.1508
+   },
+   {
+    "label": "Refine your recommendations",
+    "initial": "R",
+    "cap_px": 44.0,
+    "stem_px": 6.635,
+    "stem_over_cap": 0.1508
+   },
+   {
+    "label": "Notifications",
+    "initial": "N",
+    "cap_px": 44.0,
+    "stem_px": 6.58,
+    "stem_over_cap": 0.1495
+   },
+   {
+    "label": "Privacy and data",
+    "initial": "P",
+    "cap_px": 44.0,
+    "stem_px": 6.635,
+    "stem_over_cap": 0.1508
+   },
+   {
+    "label": "Reports and violations center",
+    "initial": "R",
+    "cap_px": 44.0,
+    "stem_px": 6.635,
+    "stem_over_cap": 0.1508
+   },
+   {
+    "label": "Labs",
+    "initial": "L",
+    "cap_px": 44.0,
+    "stem_px": 6.635,
+    "stem_over_cap": 0.1508
+   }
+  ],
+  "mean": 0.15058333333333332,
+  "sd": 0.0005307227776030201,
+  "json": 0.1507,
+  "note": "all six labels render at the same cap height ([np.float64(44.0)] px): effectively ONE size"
+ },
+ "bold_D": {
+  "cap_px_edges": 69.65,
+  "cap_px_box": 70,
+  "stem_px": 13.176,
+  "json_stem_px": 13.18,
+  "json_ratio": 0.1883,
+  "stem_over_cap_box": 0.1882
+ },
+ "colours": {
+  "avatar_fill": {
+   "measured": "#FF8F8F",
+   "json": "#FF8F8F",
+   "match": true
+  },
+  "grey_button": {
+   "measured": "#E5E5E0",
+   "json": "#E5E5E0",
+   "match": true
+  },
+  "red_create": {
+   "measured": "#E60023",
+   "json": "#E60023",
+   "match": true
+  },
+  "text_secondary_light": {
+   "measured": "#62625B",
+   "json": "#62625B",
+   "match": true
+  },
+  "text_primary_light": {
+   "measured": "#000000",
+   "json": "#000000",
+   "match": true
+  },
+  "dark_sheet_background": {
+   "measured": "#32332D",
+   "json": "#32332D",
+   "match": true
+  },
+  "dark_top_bar": {
+   "measured": "#121210",
+   "json": "#121210",
+   "match": true
+  },
+  "dark_text": {
+   "measured": "#FFFFFF",
+   "json": "#FFFFFF",
+   "match": true
+  }
+ }
+}
