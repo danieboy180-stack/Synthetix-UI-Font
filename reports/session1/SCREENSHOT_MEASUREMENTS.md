@@ -1,3 +1,5 @@
+> **CORRECTED 2026-11-29.** The weight / stem conclusions below (monolinear reference, vertical stems 11-18% too heavy, stem probes 5/10 within 5%, the weight-axis table) were wrong: my stem code clipped faint edge pixels. See `reports/ERRATA.md` E1-E2 and `reports/session2/TARGET_DELTAS.md`. Vertical proportions, widths and IoU in this file are unaffected.
+
 # Reference screenshot measurements (session 1, Phase B partial)
 
 Source: `reference/captures/pangram_{A,B,C}.png` (text-only crops of the Pinterest bio-edit sheet at three system font sizes, Regular weight), measured by `tools/measure_captures.py`; font = `fonts/ttf/SynthetixUI-Regular.ttf` (V4 as shipped). **These are measurements, not scorer output.** The frozen scorer was not touched. Lengths are normalised by cap height; errors are in px at a 16 px font size (cap = 11.2 px).

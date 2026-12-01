@@ -36,6 +36,16 @@ jobs:
         run: |
           python tools/measure_captures.py > /dev/null
           python tools/glyph_iou.py > /dev/null
+      - name: "Second measurement (2026-11-28): audit, deltas, author's fit, coverage gate"
+        run: |
+          python tools/verify_measurement_json.py > /dev/null
+          python tools/glyph_consistency.py
+          python tools/target_deltas.py fonts/ttf/SynthetixUI-Regular.ttf --tag Regular > /dev/null
+          python tools/run_fit.py
+          python tools/make_session2_reports.py
+          python tools/build_match_profile.py > /dev/null
+          python tools/compare_frozen_reference.py > /dev/null
+          python tools/check_measurement_coverage.py
       - run: python tools/contract_check.py
       - uses: actions/upload-artifact@v4
         if: always()

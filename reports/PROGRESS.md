@@ -1,64 +1,62 @@
-# PROGRESS (session 1, 2026-11-28)
+# PROGRESS (cumulative; session 2 = 2026-11-29)
 
-**Branch:** `phase-a-foundation` (local git history, 12 commits on top of main; not yet on GitHub, see Blockers).
-**Current step:** Phase A complete (1-10; 5 and 9 partial). Phase B started (11, 16-18, 21-23, 26 partial). Phase C not started, by rule 5.
-**Verdict:** partial, 28 evidenced of 100 points; 0 points earned. No total /100 and no likeness /10 are printed: Shape IoU, Stems (600/700) and String render have no accepted evidence.
+**Branch:** `phase-a-foundation`. Session 1 (12 commits) is on GitHub; session 2 commits are local until you push the new bundle.
+**Verdict:** partial, **28 evidenced of 100** points; **0 earned**. No total /100 and no contract likeness /10 are printed (Shape IoU, 600/700 stems and string render have no accepted evidence).
+The measurement author's own tool gives Synthetix Regular **5.9/10**, and the variable font at the matched weights 6.5/10; that is the tool's number, not the contract's likeness.
+
+## What changed in session 2
+* New measurement ingested, audited and applied: `reference/measurements_2026-11-28/` (319 entries, 0 unaccounted; 153/153 re-measurements reproduce).
+* **CI run #1 on your push FAILED after 11 s.** Cause: my `requirements.txt` pinned `pillow==13.0.0.post1`, which PyPI does not have. Fixed (`pillow==13.0.0`), verified by a real install in a clean venv; not yet re-run on GitHub.
+* **I corrected my own session-1 error** (stems/weight): `reports/ERRATA.md`.
+* Found that you uploaded the bundle onto `main` (a stray 4.6 MB file) and that `v5-stackra-sans` / `v6-stackra-sans` branches exist (glyph drawings, no font binaries). Neither is changed.
 
 ## 1. Steps completed
-| step | status | evidence |
-|---|---|---|
-| 1 unpack v4 over clean clone | done | commit `step 1`; scorer.lock 6/6 sha256 OK (`python tools/verify_scorer_lock.py`) |
-| 2 Copilot + Claude instruction files | done | `CLAUDE.md`, `.github/copilot-instructions.md` (not tested inside Copilot/Claude Code) |
-| 3 devcontainer + pins | written, not container-tested | `.devcontainer/`, `requirements-dev.txt` (pins `ufo-extractor`: PyPI `Extractor` is a different package) |
-| 4 rebuild with real brotli | done | 28/28 files reproduce (`reports/reproducibility.json`); 626/626 glyphs identical to the V4 zip (`reports/session1/rebuild_equivalence.json`) |
-| 5 CI | partial | old `ci.yml` was invalid YAML (line 20) and could never run; new one validated and every fast-job command run locally. **Not yet run on GitHub.** |
-| 6 UFO sources | done | `sources/*.ufo` x3 (626 glyphs), layout kept as raw GDEF/GSUB/GPOS snapshots (extracted .fea does not recompile) |
-| 7 round trip | done at outline level | 626/626 glyphs identical (coords, flags, advances, composites) x3 masters (`reports/session1/ufo_roundtrip.json`); 244 composites lose the OVERLAP_COMPOUND hint bit; production build still runs from baseline binaries |
-| 8 scorer-lock CI check | done | `tools/verify_scorer_lock.py`, negative-tested (modified file, extra file -> exit 1) |
-| 9 issues | partial | 24 gate + 52 glyph issue specs in `reports/issues/issues.json`; `python tools/create_issues.py` needs a GitHub token. **0 issues created.** |
-| 10 CONTRACT_98.md | done | committed before any screenshot measurement (git log order) |
-| 11, 16, 17, 18, 21, 22, 23, 26 (Phase B, partial) | partial | `reference/CAPTURE_PROTOCOL.md` (draft), 334 glyph bitmaps + overlays, per-glyph measurements, provisional IoU + heatmaps + ranking, `reference/README.md` |
+| step | status |
+|---|---|
+| 1-4, 6-8, 10 | done in session 1 (unchanged; 4: 28/28 files reproduce, 7: UFO round trip 626/626) |
+| 3 | requirements pin fixed (above) |
+| 5 CI | red on GitHub (cause fixed, not re-run); every fast-job command passes locally and in a clean venv |
+| 9 issues | 76 specs ready, 0 created (needs a token; run `python tools/create_issues.py` in the Codespace) |
+| 11 capture protocol | filled: app 14.38.0 (14388010); device model/dpi still unknown |
+| 12 re-captures | partial: Regular 3 sizes; Medium 1 size; bold 1 sample (`Dani`, cap 70) |
+| 16-18 bitmaps + per-glyph measurement | done: 334 bitmaps + the 79-glyph table (widths at 3 sizes, top, bottom, ink area), verified |
+| 19 reject glyphs varying > 3% across sizes | done: l only (5.4 px wide: pixel limited) |
+| 21-23 IoU, heatmaps, ranking | provisional (letters median 0.828); plus `reports/session2/PHASE_C_WORKLIST.md` |
+| 24-25 SemiBold/Bold, dark mode | partial (see NEEDS) |
+| 26 versioned references | done |
 
-Also found: the frozen reproducibility claim only held inside the original sandbox (7/7 binaries mismatched on any other machine); Font Bakery now measured.
-
-## 2. Score table (CONTRACT_98 rubric; points earned only when a script's number meets the full-marks rule)
+## 2. Score table (CONTRACT_98; points earned only when a script's number meets the full-marks rule)
 | component | pts | evidence | result |
 |---|---|---|---|
-| Shape IoU | 20 | `reports/session1/glyph_iou.json` (provisional method, proposal D) | NOT MEASURED under the contract (provisional: letters median 0.828, 41/52 below 0.88) |
-| Glyph widths | 8 | `capture_measurements.json`; frozen scorer 68/79 within 1 px | FAIL: 72/79 = 91.1% within 0.5 px, need 98% |
-| Held-out pair gaps | 10 | frozen scorer 40/49 within 1 px (81.6%); held-out membership of those pairs unverified | FAIL, need 95% |
-| Vertical metrics | 5 | frozen scorer 8/9 (Q below baseline) in Regular, 8/9 Medium, 8/9 SemiBold | FAIL |
-| Stems | 7 | same-method re-measure: 5/10 within 5%, 3/10 within 3%, Regular only | FAIL (Regular); 600/700 NOT MEASURED |
+| Shape IoU | 20 | `reports/session1/glyph_iou.json` (provisional method D) | NOT MEASURED under the contract |
+| Glyph widths | 8 | frozen scorer 68/79 within 1 px; new sub-pixel data (proposal E) 73/79 = 92.4% within 0.5 px at 16 px | FAIL (need 98%) |
+| Held-out pair gaps | 10 | frozen scorer 40/49 (81.6%); new data (not held-out verified) 106/107 within 1 px | FAIL on the frozen scorer; would pass on the new data if E is approved |
+| Vertical metrics | 5 | frozen scorer 8/9 (Q below baseline); new data: all metrics within 1 px, five glyph bottoms outside 0.5 px (@ 1.99, / 1.44, Q 0.95, ) 0.70, ( 0.63) | FAIL |
+| Stems | 7 | 43 probes, 22 within 5%, 14 within 3%; of the 4 rubric families cap stem +2.6% and bar +2.8% pass, lowercase +6.6% and round +6.5% fail | FAIL (Regular); 600/700 NOT MEASURED |
 | String render match | 5 | none | NOT MEASURED |
-| Font Bakery | 8 | `bakery_universal_*.txt`: 2 FAIL on all 4 files (nested components uni013F/uni0140/uni1ECB; Mac name records) | FAIL |
+| Font Bakery | 8 | 2 FAIL on all 4 files (nested components uni013F/uni0140/uni1ECB; Mac name records) | FAIL |
 | Coverage | 4 | contract gate 3 | PARTIAL |
-| Confusables | 5 | `tools/confusables.py`: default mode FAIL (I~l 1.00, rn~m 0.75), ss13+zero mode all 7 pass | evidenced; PASS only if amendment B is approved |
-| Kerning review | 5 | none | NOT DONE |
-| Engines and OS | 7 | none | NOT MEASURED |
-| Real screens | 6 | none | NOT DONE |
-| Name clearance | 4 | decision open | NOT DONE |
-| Legal/originality | 3 | none | NOT DONE |
-| Distinct from Instrument Sans | 3 | none | NOT DONE |
+| Confusables | 5 | default FAIL (I~l 1.00, rn~m 0.75), ss13+zero all 7 pass | evidenced; PASS only if amendment B is approved |
+| Kerning review, Engines/OS, Real screens, Name clearance, Legal, Distinct | 5+7+6+4+3+3 | none | NOT DONE / NOT MEASURED |
 
 Evidenced points: widths 8 + pair gaps 10 + vertical 5 + confusables 5 = **28 of 100**. Earned: 0.
 
 ## 3. Glyphs touched
-None. Phase C has not started (rule 5). Baseline per-glyph IoU (provisional, Regular, mean of 3 sizes), lowest letters: J 0.35, K 0.55, R 0.66, Y 0.67, y 0.68, a 0.72, k 0.74, v 0.76. Full ranking `reports/diffs/RANKING.md`, heatmaps `reports/diffs/u<HEX>.png`. Width and vertical error per glyph: `reports/session1/capture_measurements.json`.
+None (Phase C not started: rule 5, and amendments D/E decide how IoU and the references are scored). Targets for every glyph: `reference/measurements_2026-11-28/glyph_table.csv`; deltas `reports/session2/glyph_deltas_Regular.csv`; order `reports/session2/PHASE_C_WORKLIST.md`.
 
-## 4. Worst 5 remaining gaps (numbers from scripts)
-1. **Shape**: letters median IoU 0.828, 41 of 52 below 0.88; J 0.35, K 0.55, R 0.66, Y 0.67; reference `3` has a flat top bar.
-2. **Weight/stroke**: reference is monolinear (vertical/horizontal stem 0.997) but Synthetix is 1.135; Regular vertical stems 16.6% heavier. Medium and SemiBold stems differ by glyph (H vs l).
-3. **Widths**: 7 glyphs outside 0.5 px; largest `-` -1.33 px and `(` -1.09 px at 16 px.
-4. **Spacing**: `)/` -2.28 px at 16 px is the largest of 106 pairs; punctuation pairs carry most of the spread (letters are within about 0.2 px).
-5. **Quality gates**: Font Bakery 2 FAIL per file, no cross-engine, device, or review evidence.
+## 4. Worst 5 remaining gaps
+1. **Shape**: letters median IoU 0.828, 41/52 below 0.88; J 0.35, K 0.55 (provisional); the reference `3` has a flat top.
+2. **Uneven stems/diagonals**: `b d p q` +14%, `E F` -7%, `e` crossbar +12%, `Z z` diagonals +31%/+37%, `N` +21%; 21 of 43 probes outside 5% while the reference lowercase stems are uniform.
+3. **Round glyphs**: `O o 0` are 3.7% / 3.0% / 1.6% too wide, round overshoot is 33% too small, `i` dot 10% too narrow.
+4. **Glyph edges/widths**: hyphen +1.21 px wide and +48% ink; `( )` about +1 px; `J` -0.83 px; `@` `/` `Q` bottoms 1.99 / 1.44 / 0.95 px too high.
+5. **Quality gates**: Font Bakery 2 FAIL, CI red until re-run, no engine/device/review evidence. Spacing itself is good (kerning on: 101/107 pairs within 0.5 px); the one disputed baked value is Regular tracking (about -4.8 units, Phase D).
 
 ## 5. Blockers
-* **Nothing is on GitHub yet.** The sandbox has no git credentials. Needs one action from you (see NEEDS_FROM_DANIEL #1).
-* Amendments A-D need your decision before the affected components can be scored.
-* Phase B needs more captures (SemiBold, Bold, heading, big digits, dark mode, punctuation in real strings).
-* CI never ran on GitHub; devcontainer never built.
+* Push of session 2 and a green CI run (needs you; see NEEDS_FROM_DANIEL.md).
+* Amendments A, B, D, E, F need your decision (C withdrawn).
+* Phase B still lacks: Medium/SemiBold/Bold at 3 sizes, dark mode as PNG, big digits, the undelivered `...101521` file.
 
 ## 6. Next 3 actions
-1. Push the branch (bundle supplied), run `python tools/create_issues.py`, trigger the CI run and read the result.
-2. Approve or reject amendments A-D in `reports/AMENDMENTS.md`.
-3. Provide the re-captures in NEEDS_FROM_DANIEL #3 so steps 12-14, 19, 24 and 25 can finish; then write `reference/dna/<glyph>.json` for the 10 lowest glyphs (step 20) and start Phase C on J.
+1. Push the session-2 bundle, then read the CI result and fix any step it names.
+2. You decide amendments E (adopt the new reference) and D (IoU method).
+3. Write DNA specs for `J`, `K`, `O` from the new targets and start Phase C on `J`.
