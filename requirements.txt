@@ -1,6 +1,6 @@
 fonttools==4.67.0
 numpy==2.5.4
-pillow==13.0.0.post1
+pillow==13.0.0
 playwright==1.63.0
 opencv-python-headless==5.0.0.93   # frozen v3 scorer (tools/scorer)
 scipy==1.18.1               # frozen v3 scorer
